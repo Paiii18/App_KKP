@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2a64aca0-1c36-45cf-9c13-6f81c5ff9735">
+	<property name="ireport.zoom" value="1.9487171000000207"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     datamobil.`id_mob` AS datamobil_id_mob,
+     datamobil.`tipe` AS datamobil_tipe,
+     datamobil.`nama` AS datamobil_nama,
+     datamobil.`warna` AS datamobil_warna,
+     datamobil.`merek` AS datamobil_merek,
+     datamobil.`tahun` AS datamobil_tahun,
+     datamobil.`harga` AS datamobil_harga,
+     datamobil.`stok` AS datamobil_stok,
+     datamobil.`status` AS datamobil_status
+FROM
+     `datamobil` datamobil]]>
+	</queryString>
+	<field name="datamobil_id_mob" class="java.lang.String"/>
+	<field name="datamobil_tipe" class="java.lang.String"/>
+	<field name="datamobil_nama" class="java.lang.String"/>
+	<field name="datamobil_warna" class="java.lang.String"/>
+	<field name="datamobil_merek" class="java.lang.String"/>
+	<field name="datamobil_tahun" class="java.lang.String"/>
+	<field name="datamobil_harga" class="java.lang.Integer"/>
+	<field name="datamobil_stok" class="java.lang.String"/>
+	<field name="datamobil_status" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="8" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="46" splitType="Stretch">
+			<staticText>
+				<reportElement x="103" y="0" width="376" height="41" uuid="8d003460-5089-4355-b222-0ddfc42cd9a7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Laporan Data Stok Mobil]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="25" splitType="Stretch">
+			<line>
+				<reportElement x="293" y="0" width="1" height="25" uuid="e9f65211-79d8-4064-84cf-a3f56cda1a19"/>
+			</line>
+			<line>
+				<reportElement x="554" y="0" width="1" height="24" uuid="7cb97e06-10f5-4007-bbb8-32b1c193b215"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="25" uuid="d0537222-23e6-4b39-a0b7-f33f32282c7e"/>
+			</line>
+			<line>
+				<reportElement x="340" y="0" width="1" height="25" uuid="659d4aed-2cf6-4067-8393-b8c4a4947073"/>
+			</line>
+			<line>
+				<reportElement x="51" y="0" width="1" height="25" uuid="5b53d6ad-82e9-461a-9c06-003946a0b612"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="350ec98c-110b-4177-9039-51f94d7b4cc6"/>
+			</line>
+			<line>
+				<reportElement x="0" y="24" width="555" height="1" uuid="f815bef8-43a2-44da-9970-1ac4efa14c8b"/>
+			</line>
+			<staticText>
+				<reportElement x="4" y="3" width="47" height="20" uuid="14eb6d14-fc57-4e99-b958-97c742a8012d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ID Mobil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="55" y="3" width="48" height="20" uuid="268afe2a-ecfa-4c13-9840-9d53cbc388fd"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Tipe]]></text>
+			</staticText>
+			<line>
+				<reportElement x="103" y="0" width="1" height="25" uuid="a58181e5-f2fc-4537-b880-29063f7620ca"/>
+			</line>
+			<line>
+				<reportElement x="173" y="0" width="1" height="25" uuid="209b3dad-8448-4978-a40e-0ba28ab1e29d"/>
+			</line>
+			<staticText>
+				<reportElement x="107" y="3" width="66" height="20" uuid="7e602741-fc72-4cb3-a2d9-6a18df0021b4"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Nama Mobil]]></text>
+			</staticText>
+			<line>
+				<reportElement x="226" y="0" width="1" height="25" uuid="72397d44-8b39-4750-993f-13dda5617a88"/>
+			</line>
+			<staticText>
+				<reportElement x="176" y="3" width="50" height="20" uuid="f823aeaa-5e94-4369-8937-6544c8df334f"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Warna]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="231" y="3" width="62" height="20" uuid="649e7b56-e0ba-4c7c-8b81-0d1de8cf6010"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Merek]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="295" y="3" width="45" height="20" uuid="02064658-f001-4b66-97c9-9c0026896944"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tahun]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="342" y="3" width="97" height="20" uuid="7a44cf14-a8cf-4c77-99b3-ff1fd39ecdf2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Harga]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="440" y="3" width="39" height="20" uuid="9cf434de-f334-4a2c-a155-671eb78e239a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Stok]]></text>
+			</staticText>
+			<line>
+				<reportElement x="479" y="0" width="1" height="24" uuid="7584ad81-92a4-4926-9edd-5e57e10914d5"/>
+			</line>
+			<staticText>
+				<reportElement x="483" y="3" width="71" height="20" uuid="0ec77b30-d401-4132-a5c5-b92857a3acb9"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<line>
+				<reportElement x="439" y="1" width="1" height="24" uuid="bc50a8d3-243d-43ec-9121-586f26f2af34"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="0" width="1" height="21" uuid="6a7aae78-3a10-4208-b31b-9ce90b49a08c"/>
+			</line>
+			<line>
+				<reportElement x="0" y="20" width="555" height="1" uuid="6b43ad91-6103-4160-92e8-d60bf1c3dbe1"/>
+			</line>
+			<line>
+				<reportElement x="51" y="0" width="1" height="21" uuid="69cc7ad2-beaa-4c89-94e1-4c5ee281b1a6"/>
+			</line>
+			<line>
+				<reportElement x="103" y="0" width="1" height="21" uuid="a6ac2be6-b26c-45b9-8468-8f549659ee5e"/>
+			</line>
+			<line>
+				<reportElement x="173" y="0" width="1" height="21" uuid="e9aec1c3-7970-4868-8a2d-a6283fd3c647"/>
+			</line>
+			<line>
+				<reportElement x="226" y="0" width="1" height="21" uuid="7db713a5-2213-4b29-ab90-803343c88a72"/>
+			</line>
+			<line>
+				<reportElement x="293" y="0" width="1" height="21" uuid="c05e20b1-0126-4c27-840d-7b720ccef131"/>
+			</line>
+			<line>
+				<reportElement x="340" y="0" width="1" height="21" uuid="0d1a8b7a-befa-43f0-9020-f62e076980b7"/>
+			</line>
+			<line>
+				<reportElement x="439" y="0" width="1" height="21" uuid="c3fcc88e-4011-4d13-8ff7-5992b1f63509"/>
+			</line>
+			<textField>
+				<reportElement x="6" y="1" width="47" height="20" uuid="492ad3e4-6f9c-472f-a571-09f0543444ec"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_id_mob}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="1" width="48" height="20" uuid="d58c972c-77ad-429a-bbfc-19ca9556ee35"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_tipe}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="109" y="1" width="66" height="20" uuid="8105fdc6-3704-4126-aad1-aa413ccc11b5"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="178" y="1" width="50" height="20" uuid="6894b90c-44e2-467a-b371-fcd39c5ee897"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_warna}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="233" y="1" width="62" height="20" uuid="21433e38-59e5-4533-ad78-c741867040e0"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_merek}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="294" y="1" width="48" height="20" uuid="b0196a7f-0785-44b2-947f-2a1417d7946f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_tahun}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="342" y="0" width="87" height="20" uuid="4ba1de65-b051-411a-bf78-027fd05cfe1e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_harga}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="440" y="0" width="41" height="20" uuid="e3a6cea6-0184-4b16-ae35-6e013502672d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_stok}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="485" y="0" width="71" height="20" uuid="7c8b0088-7b5e-4a18-9a3d-b4dcfca70f86"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{datamobil_status}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="554" y="0" width="1" height="21" uuid="50208c42-dfde-4d04-9290-155a62cdcad8"/>
+			</line>
+			<line>
+				<reportElement x="479" y="0" width="1" height="21" uuid="fefb0eb9-a9ad-416f-a77c-74baab400da6"/>
+			</line>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

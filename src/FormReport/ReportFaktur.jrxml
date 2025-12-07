@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ab7bafbc-ad1d-4a49-bc02-d2fd4037f4d4">
+	<property name="ireport.zoom" value="2.143588810000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+     faktur.`id_fak` AS faktur_id_fak,
+     faktur.`nmplgn` AS faktur_nmplgn,
+     faktur.`telp` AS faktur_telp,
+     faktur.`jenkel` AS faktur_jenkel,
+     faktur.`nama` AS faktur_nama,
+     faktur.`warna` AS faktur_warna,
+     faktur.`tahun` AS faktur_tahun,
+     faktur.`harga` AS faktur_harga,
+     faktur.`plat` AS faktur_plat
+FROM
+     `faktur` faktur]]>
+	</queryString>
+	<field name="faktur_id_fak" class="java.lang.String"/>
+	<field name="faktur_nmplgn" class="java.lang.String"/>
+	<field name="faktur_telp" class="java.lang.String"/>
+	<field name="faktur_jenkel" class="java.lang.String"/>
+	<field name="faktur_nama" class="java.lang.String"/>
+	<field name="faktur_warna" class="java.lang.String"/>
+	<field name="faktur_tahun" class="java.lang.String"/>
+	<field name="faktur_harga" class="java.lang.Integer"/>
+	<field name="faktur_plat" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="11" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="57" splitType="Stretch">
+			<staticText>
+				<reportElement x="101" y="0" width="376" height="41" uuid="3338e8d9-27e6-4163-b98a-192b4e9ec97e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Laporan Data Faktur]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="26" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="7218828c-b107-4e2a-8eca-008dde880a03"/>
+			</line>
+			<line>
+				<reportElement x="253" y="0" width="1" height="25" uuid="fa7db130-3e05-4072-bcf2-cc7a2d3409ae"/>
+			</line>
+			<line>
+				<reportElement x="184" y="1" width="1" height="25" uuid="f0e568e6-cb2b-470d-8184-f1fd03fdf94f"/>
+			</line>
+			<line>
+				<reportElement x="554" y="0" width="1" height="25" uuid="f8097a21-6bb3-4dd5-8b70-ba7db7a1b94f"/>
+			</line>
+			<line>
+				<reportElement x="124" y="1" width="1" height="25" uuid="1edfc397-a624-4c87-8d63-8cb05dc6612c"/>
+			</line>
+			<line>
+				<reportElement x="384" y="0" width="1" height="25" uuid="e9ca5e91-2f2a-4289-8a06-658f886f5588"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="25" uuid="e0a4bc2e-c710-4310-8f46-da9b4cca9d91"/>
+			</line>
+			<line>
+				<reportElement x="327" y="1" width="1" height="25" uuid="9ecd637e-0393-42c1-b208-f35e4fecbbb2"/>
+			</line>
+			<line>
+				<reportElement x="51" y="0" width="1" height="25" uuid="4eaddf59-105f-4053-852d-1619b657d769"/>
+			</line>
+			<line>
+				<reportElement x="479" y="0" width="1" height="25" uuid="f82e378a-341a-417d-8105-9b4d3a15eab5"/>
+			</line>
+			<staticText>
+				<reportElement x="5" y="3" width="46" height="20" uuid="8fb0ebf9-4aa9-43d3-9ee6-73e2c6c1ba21"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ID Faktur]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="57" y="3" width="67" height="20" uuid="55b2f1e8-73a9-435e-bc80-6bf70c34a647"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Nama Pembeli]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="127" y="3" width="57" height="20" uuid="7b95036d-001a-4524-99de-2873b5da3a9d"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[No Telepon]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="189" y="3" width="64" height="20" uuid="30a4b47f-afa4-4944-9d35-541b0c1d9d54"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Nama Mobil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="258" y="3" width="69" height="20" uuid="b0c9a508-742d-4643-a9a7-8a25f6ad5f49"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Warna]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="328" y="3" width="56" height="20" uuid="f8a355bc-a134-498c-8b33-f3a2bc74e671"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tahun]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="386" y="3" width="90" height="20" uuid="d419085f-50a4-47ff-88b2-d97e75d63e06"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[Harga]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="483" y="3" width="71" height="20" uuid="1d0e3acc-60e4-465d-9aa1-917469b47343"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Plat Nomor]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="25" width="555" height="1" uuid="e15f35ce-7935-46d7-90d4-f7caa57bb0c7"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="0" width="1" height="21" uuid="71c8ce4e-45ae-4c71-8ce5-abef9ea0a0dd"/>
+			</line>
+			<line>
+				<reportElement x="51" y="0" width="1" height="21" uuid="9d9bb3a1-0a3f-41ce-a3d9-cfa16686d7bb"/>
+			</line>
+			<line>
+				<reportElement x="124" y="0" width="1" height="21" uuid="c094cbd3-fd31-4e87-a98b-166f07a47b8d"/>
+			</line>
+			<line>
+				<reportElement x="184" y="0" width="1" height="21" uuid="8d247a45-b94b-4199-ab69-160f49db3475"/>
+			</line>
+			<line>
+				<reportElement x="253" y="0" width="1" height="21" uuid="89be3700-92df-4b9c-8ef4-d4e47e42a0d6"/>
+			</line>
+			<line>
+				<reportElement x="327" y="0" width="1" height="21" uuid="bbda2690-1a3b-47f2-8cb1-030f800d1efe"/>
+			</line>
+			<line>
+				<reportElement x="384" y="0" width="1" height="21" uuid="227817ab-1e8c-4865-844b-c6c72815bf63"/>
+			</line>
+			<line>
+				<reportElement x="479" y="0" width="1" height="21" uuid="bc444939-81ab-4371-903d-f3964a906291"/>
+			</line>
+			<line>
+				<reportElement x="554" y="0" width="1" height="21" uuid="e95fe3db-a7d6-4efd-8dc8-5244acebde5b"/>
+			</line>
+			<line>
+				<reportElement x="0" y="20" width="555" height="1" uuid="af278a24-5ac6-4bc7-a697-01df04efd6b9"/>
+			</line>
+			<textField>
+				<reportElement x="5" y="1" width="46" height="20" uuid="4d56ffd5-e65d-4f44-916d-04b20d6e5ca2"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_id_fak}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="57" y="1" width="67" height="20" uuid="6aad6fea-6d4d-4345-9cc1-e42e896b8578"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_nmplgn}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="127" y="1" width="57" height="20" uuid="9dcfdef5-6576-4c3f-ad8f-70f4bc17562e"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_telp}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="189" y="1" width="64" height="20" uuid="715cdc31-b8da-4102-ab97-80dae1ac2508"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="258" y="1" width="69" height="20" uuid="060ad99b-14be-495e-8917-fe6f6ee56405"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_warna}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="328" y="1" width="56" height="20" uuid="648feb33-6cd4-4125-acd7-f6837dc7312e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_tahun}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="386" y="1" width="90" height="20" uuid="171c3c5f-773f-4a4a-a9d3-8d54d38d2943"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_harga}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="483" y="1" width="71" height="20" uuid="42b8a598-6185-4699-92b8-1f4fc1278f17"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{faktur_plat}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

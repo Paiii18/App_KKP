@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4faad51b-bbb2-445a-9afe-ba7ae206a0ec">
+	<property name="ireport.zoom" value="2.1435888100000096"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     penjualan.`idpen` AS penjualan_idpen,
+     penjualan.`nmplgn` AS penjualan_nmplgn,
+     penjualan.`nama` AS penjualan_nama,
+     penjualan.`warna` AS penjualan_warna,
+     penjualan.`tahun` AS penjualan_tahun,
+     penjualan.`harga` AS penjualan_harga,
+     penjualan.`metode` AS penjualan_metode,
+     penjualan.`diskon` AS penjualan_diskon,
+     penjualan.`totalbayar` AS penjualan_totalbayar
+FROM
+     `penjualan` penjualan]]>
+	</queryString>
+	<field name="penjualan_idpen" class="java.lang.String"/>
+	<field name="penjualan_nmplgn" class="java.lang.String"/>
+	<field name="penjualan_nama" class="java.lang.String"/>
+	<field name="penjualan_warna" class="java.lang.String"/>
+	<field name="penjualan_tahun" class="java.lang.String"/>
+	<field name="penjualan_harga" class="java.lang.String"/>
+	<field name="penjualan_metode" class="java.lang.String"/>
+	<field name="penjualan_diskon" class="java.lang.Float"/>
+	<field name="penjualan_totalbayar" class="java.lang.Integer"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="11" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="47" splitType="Stretch">
+			<staticText>
+				<reportElement x="100" y="0" width="376" height="41" uuid="ccd94740-7079-497c-97e1-7c507e90455d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="30" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Laporan Data Penjualan]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="3" y="3" width="46" height="20" uuid="ebb03214-0bf6-41bc-97ba-d521b5b8c5e2"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[ID Nota]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="0" width="555" height="1" uuid="0635e8fa-ad59-4bef-b467-c43070b0997e"/>
+			</line>
+			<line>
+				<reportElement x="554" y="0" width="1" height="25" uuid="61d57b18-e890-4b5f-bbea-04638c3ce8c4"/>
+			</line>
+			<line>
+				<reportElement x="0" y="0" width="1" height="25" uuid="f0b64b3e-bd72-4b13-8c7a-7c5587a2b546"/>
+			</line>
+			<line>
+				<reportElement x="48" y="0" width="1" height="25" uuid="a591e565-3172-4ea7-8d0f-e959c22f756b"/>
+			</line>
+			<line>
+				<reportElement x="123" y="0" width="1" height="25" uuid="150544ce-48bf-4d71-b8b8-4d881a66be8e"/>
+			</line>
+			<staticText>
+				<reportElement x="52" y="3" width="71" height="20" uuid="5dfd0fea-aa1c-4a87-8fdc-0ea57df51017"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Nama Pembeli]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="127" y="3" width="71" height="20" uuid="991d97ce-7131-4af9-b2f9-25a221b1462c"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Nama Mobil]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="201" y="3" width="50" height="20" uuid="3fcccdcb-7efe-48c8-bd01-b503aaaa3661"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Warna]]></text>
+			</staticText>
+			<line>
+				<reportElement x="197" y="0" width="1" height="25" uuid="be877add-b128-46b4-8ac8-a986d149c0c0"/>
+			</line>
+			<line>
+				<reportElement x="251" y="0" width="1" height="25" uuid="0c9470aa-3b83-4648-863a-7d7554f6867f"/>
+			</line>
+			<staticText>
+				<reportElement x="252" y="3" width="53" height="20" uuid="e20723e2-0f8d-491b-aa6c-d1778197ef9a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tahun]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="305" y="3" width="69" height="20" uuid="256da9e0-5780-48a7-8b4d-4179376ecb10"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[Harga Mobil]]></text>
+			</staticText>
+			<line>
+				<reportElement x="304" y="0" width="1" height="25" uuid="f5edffd8-ed67-4a3b-8a29-a74a5739bb2a"/>
+			</line>
+			<line>
+				<reportElement x="377" y="0" width="1" height="25" uuid="f3333d7f-0272-4d3e-acb1-3b0e76bcaf7d"/>
+			</line>
+			<staticText>
+				<reportElement x="381" y="3" width="63" height="20" uuid="232e1fbf-2f30-4c87-9a39-e2a50722d18f"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Metode Bayar]]></text>
+			</staticText>
+			<line>
+				<reportElement x="443" y="0" width="1" height="25" uuid="321d9624-8100-4e4d-a1af-1493e3443b29"/>
+			</line>
+			<staticText>
+				<reportElement x="447" y="3" width="32" height="20" uuid="3e3a9c1e-8ccb-4448-9d39-3c87f3c5cf7f"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Diskon]]></text>
+			</staticText>
+			<line>
+				<reportElement x="479" y="0" width="1" height="25" uuid="87ffcbc4-9469-4e31-b90b-145459608c5f"/>
+			</line>
+			<staticText>
+				<reportElement x="481" y="3" width="70" height="20" uuid="6d639d9b-18d8-481d-9dc9-8f2554f3139f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[Total Bayar]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="24" width="555" height="1" uuid="6bd3e7cb-2456-41da-856d-06abdefa090e"/>
+			</line>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="0" width="1" height="21" uuid="80eabc59-8b55-489b-86c6-349e78bcfb20"/>
+			</line>
+			<line>
+				<reportElement x="0" y="20" width="555" height="1" uuid="9c1f8e5e-bb6e-476c-b15c-42626077d142"/>
+			</line>
+			<line>
+				<reportElement x="48" y="0" width="1" height="21" uuid="58fdc68e-8d62-4e5e-9686-4151ae7b6df1"/>
+			</line>
+			<line>
+				<reportElement x="123" y="0" width="1" height="21" uuid="fb292bc8-1de2-4670-ac7c-7236ca4fb6be"/>
+			</line>
+			<line>
+				<reportElement x="197" y="0" width="1" height="21" uuid="1d3cec81-7fbc-41fb-8015-12dcd086fd1c"/>
+			</line>
+			<line>
+				<reportElement x="251" y="0" width="1" height="21" uuid="287cb2b2-7c51-4b06-8693-59f38ec8f5b4"/>
+			</line>
+			<line>
+				<reportElement x="304" y="0" width="1" height="21" uuid="e182d750-54d8-42d0-9fb5-217bd427e96a"/>
+			</line>
+			<line>
+				<reportElement x="377" y="0" width="1" height="21" uuid="df20edbf-02ed-417e-8b4e-04e4d0a25ece"/>
+			</line>
+			<line>
+				<reportElement x="443" y="0" width="1" height="21" uuid="d403c7e0-b0a1-41f4-9565-18ca91554267"/>
+			</line>
+			<line>
+				<reportElement x="479" y="0" width="1" height="21" uuid="03fc9ee1-ba56-4cd6-8902-650992aea24f"/>
+			</line>
+			<line>
+				<reportElement x="554" y="0" width="1" height="21" uuid="4bb1052d-5707-4bb1-9086-6626eff39077"/>
+			</line>
+			<textField>
+				<reportElement x="3" y="1" width="45" height="20" uuid="6107776c-7db7-4448-b734-6a8b3654793c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_idpen}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="52" y="1" width="71" height="20" uuid="a69ad39c-ef84-44c2-9a4d-865b66fc7548"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_nmplgn}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="127" y="1" width="70" height="20" uuid="d4cc1694-02a8-4a5d-ade5-bc22193f90cb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_nama}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="201" y="0" width="50" height="20" uuid="ce555e67-959d-4864-96e2-e3858d395aeb"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_warna}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="252" y="1" width="52" height="20" uuid="fc02bf2d-fc52-423a-a4ab-895db05d50e7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_tahun}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="305" y="1" width="69" height="20" uuid="0b8384a5-3e0c-4c8e-ae18-ec8f1bb652a6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_harga}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="381" y="1" width="62" height="20" uuid="8897643d-5e4a-4638-87a3-3c9379610193"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_metode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="446" y="1" width="33" height="20" uuid="e72faae7-19ae-4632-93a7-ad1f13e685c5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_diskon}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="481" y="1" width="70" height="20" uuid="4b3e958d-29ec-4920-aa28-3a7760b3692a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isStrikeThrough="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{penjualan_totalbayar}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>
