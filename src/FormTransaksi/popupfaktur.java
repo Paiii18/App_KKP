@@ -27,12 +27,12 @@ public class popupfaktur extends javax.swing.JFrame {
     }
     
                      protected void datatable() { 
-        Object[] Baris ={ "Nama Pelanggan ", "Nama Mobil", "Warna","Tahun","Harga"}; 
+        Object[] Baris ={ "Nama Pelanggan ", "Nama Mobil", "Nama Sparepart","Kategori","Harga"}; 
             tabmode = new DefaultTableModel (null, Baris); 
             String cariitem=txtcari.getText();
             
             try { 
-             String sql = "SELECT nmplgn, nama, warna, tahun, harga  FROM faktur where id_fak like '%" + cariitem + "%' or nmplgn like '%" + cariitem + "%' order by id_fak asc";
+             String sql = "SELECT nmplgn, nama_mobil, nama_sparepart, kategori, harga  FROM faktur where id_fak like '%" + cariitem + "%' or nmplgn like '%" + cariitem + "%' order by id_fak asc";
             Statement stat = conn.createStatement(); 
             ResultSet hasil = stat.executeQuery(sql); 
             while (hasil.next()) { 

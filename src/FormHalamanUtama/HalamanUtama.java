@@ -10,8 +10,8 @@ import Koneksi.Koneksi;
 import java.sql.Connection;
 import FormMaster.Pelanggan;
 import FormMaster.Admin;
-import FormMaster.StockMobil;
-import FormMaster.TambahDataMobil;
+import FormMaster.StockSparepart;
+import FormMaster.TambahDataSparepart;
 import FormTransaksi.Faktur;
 import FormTransaksi.Penjualan;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -39,7 +39,7 @@ private Connection conn = new Koneksi().connect();
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
+        bg1 = new background.bg();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu2 = new javax.swing.JMenu();
         Pelanggan = new javax.swing.JMenuItem();
@@ -58,7 +58,16 @@ private Connection conn = new Koneksi().connect();
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/Home.png"))); // NOI18N
+        javax.swing.GroupLayout bg1Layout = new javax.swing.GroupLayout(bg1);
+        bg1.setLayout(bg1Layout);
+        bg1Layout.setHorizontalGroup(
+            bg1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 714, Short.MAX_VALUE)
+        );
+        bg1Layout.setVerticalGroup(
+            bg1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 500, Short.MAX_VALUE)
+        );
 
         jMenu2.setText("Master");
         jMenu2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
@@ -71,7 +80,7 @@ private Connection conn = new Koneksi().connect();
         });
         jMenu2.add(Pelanggan);
 
-        TambahDataMobil.setText("Tambah Data Mobil");
+        TambahDataMobil.setText("Tambah Sparepart");
         TambahDataMobil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 TambahDataMobilActionPerformed(evt);
@@ -79,7 +88,7 @@ private Connection conn = new Koneksi().connect();
         });
         jMenu2.add(TambahDataMobil);
 
-        StokMobil.setText("Stok Mobil");
+        StokMobil.setText("Stok Sparepart");
         StokMobil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 StokMobilActionPerformed(evt);
@@ -161,11 +170,13 @@ private Connection conn = new Koneksi().connect();
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(bg1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(bg1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -178,12 +189,12 @@ private Connection conn = new Koneksi().connect();
     }//GEN-LAST:event_PelangganActionPerformed
 
     private void StokMobilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_StokMobilActionPerformed
-        StockMobil frmS = new StockMobil();
+        StockSparepart frmS = new StockSparepart();
         frmS.setVisible(true);
     }//GEN-LAST:event_StokMobilActionPerformed
 
     private void TambahDataMobilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_TambahDataMobilActionPerformed
-         TambahDataMobil  frmT = new TambahDataMobil();
+         TambahDataSparepart  frmT = new TambahDataSparepart();
         frmT.setVisible(true);
     }//GEN-LAST:event_TambahDataMobilActionPerformed
 
@@ -296,7 +307,7 @@ try {
     private javax.swing.JMenuItem Penjualan;
     private javax.swing.JMenuItem StokMobil;
     private javax.swing.JMenuItem TambahDataMobil;
-    private javax.swing.JLabel jLabel1;
+    private background.bg bg1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
     private javax.swing.JMenu jMenu4;

@@ -17,45 +17,47 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author karno
  */
-public class StockMobil extends javax.swing.JFrame {
-private Connection conn = new Koneksi().connect(); 
-private DefaultTableModel tabmode;
+public class StockSparepart extends javax.swing.JFrame {
+
+    private Connection conn = new Koneksi().connect();
+    private DefaultTableModel tabmode;
+
     /**
      * Creates new form StockMobil
      */
-    public StockMobil() {
+    public StockSparepart() {
         initComponents();
-                datatable();
+        datatable();
     }
 
-        protected void datatable() { 
-        Object[] Baris ={"Kode Mobil", "Tipe ", "Nama Mobil", "Warna","Merek","Tahun","Harga","Stok","Status"}; 
-            tabmode = new DefaultTableModel (null, Baris); 
-            //tablebarang.setModel(tabmode); 
-            String cariitem=tcari.getText();
-            
-            try { 
-            String sql = "select * from datamobil where id_mob like '%"+cariitem+"%' or tipe like '%"+cariitem+"%' order by id_mob asc";
-            Statement stat = conn.createStatement(); 
-            ResultSet hasil = stat.executeQuery(sql); 
-            while (hasil.next()) { 
-                tabmode.addRow (new Object[]{ 
-                    hasil.getString(1), 
-                    hasil.getString(2), 
-                    hasil.getString(3), 
-                    hasil.getString(4), 
+    protected void datatable() {
+        Object[] Baris = {"Kode Sparepart", "Nama Sparepart ", "Kategori", "Merek", "Harga", "Satuan", "Stok", "Status"};
+        tabmode = new DefaultTableModel(null, Baris);
+        //tablebarang.setModel(tabmode); 
+        String cariitem = tcari.getText();
+
+        try {
+            String sql = "select * from datasparepart where id_sparepart like '%" + cariitem + "%' or kategori like '%" + cariitem + "%' order by id_sparepart asc";
+            Statement stat = conn.createStatement();
+            ResultSet hasil = stat.executeQuery(sql);
+            while (hasil.next()) {
+                tabmode.addRow(new Object[]{
+                    hasil.getString(1),
+                    hasil.getString(2),
+                    hasil.getString(3),
+                    hasil.getString(4),
                     hasil.getString(5),
                     hasil.getString(6),
                     hasil.getString(7),
-                    hasil.getString(8),
-                    hasil.getString(9)
-                }); 
+                    hasil.getString(8)
+                });
             }
-            tblmo.setModel(tabmode); 
-        } catch (Exception e) { 
-            JOptionPane.showMessageDialog(null, "data gagal dipanggil"+e);
+            tblmo.setModel(tabmode);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "data gagal dipanggil" + e);
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -88,7 +90,7 @@ private DefaultTableModel tabmode;
                 btncariActionPerformed(evt);
             }
         });
-        jPanel1.add(btncari, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 90, -1, -1));
+        jPanel1.add(btncari, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 90, -1, -1));
 
         tblmo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -106,12 +108,12 @@ private DefaultTableModel tabmode;
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 120, 860, 320));
 
         jLabel8.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
-        jLabel8.setText("DATA STOK MOBIL");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 120, -1));
+        jLabel8.setText("DATA STOK SPAREPART");
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 150, -1));
 
         jLabel9.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 36)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setText("STOK MOBIL");
+        jLabel9.setText("STOK SPAREPART");
         jPanel1.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 900, 40));
 
         tcari.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
@@ -120,7 +122,7 @@ private DefaultTableModel tabmode;
                 tcariKeyPressed(evt);
             }
         });
-        jPanel1.add(tcari, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 110, -1));
+        jPanel1.add(tcari, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 150, -1));
 
         btnkeluar.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 11)); // NOI18N
         btnkeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/button keluar.png"))); // NOI18N
@@ -169,20 +171,21 @@ private DefaultTableModel tabmode;
                 }
             }
         } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(StockMobil.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(StockSparepart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(StockMobil.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(StockSparepart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(StockMobil.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(StockSparepart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(StockMobil.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+            java.util.logging.Logger.getLogger(StockSparepart.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new StockMobil().setVisible(true);
+                new StockSparepart().setVisible(true);
             }
         });
     }

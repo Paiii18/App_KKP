@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package FormTransaksi;
+
 import Koneksi.Koneksi;
 import java.awt.event.KeyEvent;
 import java.sql.*;
@@ -20,79 +21,86 @@ import java.util.HashMap;
  * @author karno
  */
 public class Faktur extends javax.swing.JFrame {
-public String id, nama, jenis, telp;
-public String idm, nmmbl, wamo, tamo, hamo;
-     private Connection conn = new Koneksi().connect();
-    private DefaultTableModel tabmode;;
+
+    public String id, nama, jenis, telp;
+    public String idm, nmmbl, wamo, tamo, hamo;
+    private Connection conn = new Koneksi().connect();
+    private DefaultTableModel tabmode;
+
+    ;
     
     /**
      * Creates new form Faktur
      */
     public Faktur() {
         initComponents();
-            tnap.setEnabled(false);
-            tnop.setEnabled(false);
-            tjenp.setEnabled(false);
-            tnamo.setEnabled(false);
-            ttamo.setEnabled(false);
-             twamo.setEnabled(false);
-            thamo.setEnabled(false);
+        tnap.setEnabled(false);
+        tnop.setEnabled(false);
+        tjenp.setEnabled(false);
+        tnaspa.setEnabled(false);
+        tmerek.setEnabled(false);
+        tkategori.setEnabled(false);
+        tharga.setEnabled(false);
         datatable();
     }
-    protected void kosong(){
+
+    protected void kosong() {
         tkdf.setText("");
         tnap.setText("");
         tjenp.setText("");
         tnop.setText("");
-        tnamo.setText("");
-        twamo.setText("");
-        thamo.setText("");
-        ttamo.setText("");
+        tnaspa.setText("");
+        tkategori.setText("");
+        tharga.setText("");
+        tmerek.setText("");
         tplat.setText("");
     }
-        public void itemTerpilih(){
+
+    public void itemTerpilih() {
         popuppelanggan Pp = new popuppelanggan();
         Pp.plgn = this;
         tnap.setText(nama);
         tjenp.setText(jenis);
         tnop.setText(telp);
-}
-                public void itemTerpilihMobil(){
+    }
+
+    public void itemTerpilihMobil() {
         popupmobil Pm = new popupmobil();
         Pm.pmbl = this;
-        tnamo.setText(nmmbl);
-        twamo.setText(wamo);
-        ttamo.setText(tamo);
-        thamo.setText(hamo);
-}
-                
-                     protected void datatable() { 
-        Object[] Baris ={"Kode Faktur", "Nama Pelanggan ", "No Telp","Jenis Kelamin", "Nama Mobil", "Warna","Tahun","Harga", "Plat"}; 
-            tabmode = new DefaultTableModel (null, Baris); 
-            String cariitem=tcari.getText();
-            
-            try { 
-            String sql = "select  * from faktur where id_fak like '%"+cariitem+"%' or nmplgn like '%"+cariitem+"%' order by id_fak asc";
-            Statement stat = conn.createStatement(); 
-            ResultSet hasil = stat.executeQuery(sql); 
-            while (hasil.next()) { 
-                tabmode.addRow (new Object[]{ 
-                    hasil.getString(1), 
-                    hasil.getString(2), 
-                    hasil.getString(3), 
-                    hasil.getString(4), 
+        tnaspa.setText(nmmbl);
+        tkategori.setText(wamo);
+        tmerek.setText(tamo);
+        tharga.setText(hamo);
+    }
+
+    protected void datatable() {
+        Object[] Baris = {"Kode Faktur", "Nama Pelanggan ", "No Telp", "Jenis Kelamin", "Nama Mobil", "Nama Sparepart", "Kategori", "Harga", "Plat"};
+        tabmode = new DefaultTableModel(null, Baris);
+        String cariitem = tcari.getText();
+
+        try {
+            String sql = "select  * from faktur where id_fak like '%" + cariitem + "%' or nmplgn like '%" + cariitem + "%' order by id_fak asc";
+            Statement stat = conn.createStatement();
+            ResultSet hasil = stat.executeQuery(sql);
+            while (hasil.next()) {
+                tabmode.addRow(new Object[]{
+                    hasil.getString(1),
+                    hasil.getString(2),
+                    hasil.getString(3),
+                    hasil.getString(4),
                     hasil.getString(5),
                     hasil.getString(6),
                     hasil.getString(7),
                     hasil.getString(8),
                     hasil.getString(9)
-                }); 
+                });
             }
-            tblmo.setModel(tabmode); 
-        } catch (Exception e) { 
-            JOptionPane.showMessageDialog(null, "data gagal dipanggil"+e);
+            tblmo.setModel(tabmode);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "data gagal dipanggil" + e);
         }
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -121,24 +129,26 @@ public String idm, nmmbl, wamo, tamo, hamo;
         jPanel2 = new javax.swing.JPanel();
         jLabel12 = new javax.swing.JLabel();
         tnop = new javax.swing.JTextField();
-        tjenp = new javax.swing.JTextField();
-        jLabel7 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         tnap = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
         btncarip = new javax.swing.JButton();
+        jLabel16 = new javax.swing.JLabel();
+        tjenp = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
-        ttamo = new javax.swing.JTextField();
+        tmerek = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
-        twamo = new javax.swing.JTextField();
+        tkategori = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        tnamo = new javax.swing.JTextField();
+        tnaspa = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         btncari1 = new javax.swing.JButton();
-        thamo = new javax.swing.JTextField();
+        tharga = new javax.swing.JTextField();
         jLabel13 = new javax.swing.JLabel();
         jLabel14 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        tnamo = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -160,7 +170,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 btncariActionPerformed(evt);
             }
         });
-        jPanel1.add(btncari, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 340, 60, -1));
+        jPanel1.add(btncari, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 380, 60, -1));
 
         btnedit.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 11)); // NOI18N
         btnedit.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/button update.png"))); // NOI18N
@@ -170,7 +180,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 btneditActionPerformed(evt);
             }
         });
-        jPanel1.add(btnedit, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 280, 101, 30));
+        jPanel1.add(btnedit, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 320, 101, 30));
 
         btnclear.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 11)); // NOI18N
         btnclear.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/button reset.png"))); // NOI18N
@@ -180,7 +190,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 btnclearActionPerformed(evt);
             }
         });
-        jPanel1.add(btnclear, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 280, 101, 30));
+        jPanel1.add(btnclear, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 320, 101, 30));
 
         btnhapus.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 11)); // NOI18N
         btnhapus.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/button delete.png"))); // NOI18N
@@ -190,7 +200,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 btnhapusActionPerformed(evt);
             }
         });
-        jPanel1.add(btnhapus, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 280, 101, 30));
+        jPanel1.add(btnhapus, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 320, 101, 30));
 
         btnsimpan.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 11)); // NOI18N
         btnsimpan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/button simpan.png"))); // NOI18N
@@ -200,10 +210,15 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 btnsimpanActionPerformed(evt);
             }
         });
-        jPanel1.add(btnsimpan, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 280, 101, 31));
+        jPanel1.add(btnsimpan, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 320, 101, 31));
 
         tplat.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jPanel1.add(tplat, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 240, 80, -1));
+        tplat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tplatActionPerformed(evt);
+            }
+        });
+        jPanel1.add(tplat, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 280, 80, -1));
 
         btnkeluar.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 11)); // NOI18N
         btnkeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Aset/button keluar.png"))); // NOI18N
@@ -213,7 +228,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 btnkeluarActionPerformed(evt);
             }
         });
-        jPanel1.add(btnkeluar, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 280, 100, 30));
+        jPanel1.add(btnkeluar, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 320, 100, 30));
 
         tblmo.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -233,11 +248,11 @@ public String idm, nmmbl, wamo, tamo, hamo;
         });
         jScrollPane1.setViewportView(tblmo);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, 860, 150));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 410, 860, 150));
 
         jLabel8.setFont(new java.awt.Font("Times New Roman", 1, 12)); // NOI18N
         jLabel8.setText("DAFTAR FAKTUR");
-        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, -1, -1));
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 360, -1, -1));
 
         jLabel9.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 36)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -246,7 +261,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
 
         jLabel10.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel10.setText("Plat Nomor");
-        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 240, 70, 20));
+        jPanel1.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 280, 70, 20));
 
         tcari.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         tcari.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -254,7 +269,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
                 tcariKeyPressed(evt);
             }
         });
-        jPanel1.add(tcari, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 110, -1));
+        jPanel1.add(tcari, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 380, 110, -1));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Data Pembeli", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 0, 11))); // NOI18N
@@ -266,13 +281,6 @@ public String idm, nmmbl, wamo, tamo, hamo;
 
         tnop.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jPanel2.add(tnop, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 80, 130, -1));
-
-        tjenp.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jPanel2.add(tjenp, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, 130, -1));
-
-        jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jLabel7.setText("Jenis Kelamin");
-        jPanel2.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 80, 20));
 
         jLabel4.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel4.setText("Nama Pelanggan");
@@ -294,35 +302,47 @@ public String idm, nmmbl, wamo, tamo, hamo;
         });
         jPanel2.add(btncarip, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 20, -1, -1));
 
+        jLabel16.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        jLabel16.setText("Jenis Kelamin");
+        jPanel2.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 80, 20));
+
+        tjenp.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        tjenp.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tjenpActionPerformed(evt);
+            }
+        });
+        jPanel2.add(tjenp, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 110, 130, -1));
+
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 90, 350, 150));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Data Mobil", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 0, 11))); // NOI18N
+        jPanel3.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Data Sparepart", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Times New Roman", 0, 11))); // NOI18N
         jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        ttamo.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jPanel3.add(ttamo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 110, 80, -1));
+        tmerek.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        jPanel3.add(tmerek, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 110, 80, -1));
 
         jLabel11.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jLabel11.setText("Tahun");
+        jLabel11.setText("Merek");
         jPanel3.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 110, 70, 20));
 
-        twamo.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jPanel3.add(twamo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 80, 230, -1));
+        tkategori.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        jPanel3.add(tkategori, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 80, 230, -1));
 
         jLabel5.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jLabel5.setText("Warna");
+        jLabel5.setText("Kategori");
         jPanel3.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 70, 20));
 
         jLabel2.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jLabel2.setText("Nama Mobil");
-        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 70, 20));
+        jLabel2.setText("Nama Sparepart");
+        jPanel3.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 50, 90, 20));
 
-        tnamo.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jPanel3.add(tnamo, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 50, 230, -1));
+        tnaspa.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        jPanel3.add(tnaspa, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 50, 230, -1));
 
         jLabel3.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jLabel3.setText("Kode Mobil");
+        jLabel3.setText("Kode Sparepart");
         jPanel3.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 80, 20));
 
         btncari1.setFont(new java.awt.Font("Times New Roman", 0, 11)); // NOI18N
@@ -334,8 +354,8 @@ public String idm, nmmbl, wamo, tamo, hamo;
         });
         jPanel3.add(btncari1, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 20, -1, -1));
 
-        thamo.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
-        jPanel3.add(thamo, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 140, 200, -1));
+        tharga.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        jPanel3.add(tharga, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 140, 200, -1));
 
         jLabel13.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
         jLabel13.setText("Rp.");
@@ -347,32 +367,42 @@ public String idm, nmmbl, wamo, tamo, hamo;
 
         jPanel1.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 90, 350, 180));
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 530));
+        jLabel7.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        jLabel7.setText("Nama Mobil");
+        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 250, 80, 20));
+
+        tnamo.setFont(new java.awt.Font("Times New Roman", 0, 12)); // NOI18N
+        tnamo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                tnamoActionPerformed(evt);
+            }
+        });
+        jPanel1.add(tnamo, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 250, 130, -1));
+
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 590));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btncariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncariActionPerformed
- datatable();
+        datatable();
     }//GEN-LAST:event_btncariActionPerformed
 
     private void btneditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btneditActionPerformed
-        try{
-            String sql = "update faktur set plat=? where id_fak='"+tkdf.getText()+"'";
+        try {
+            String sql = "update faktur set plat=? where id_fak='" + tkdf.getText() + "'";
             PreparedStatement stat = conn.prepareStatement(sql);
             stat.setString(1, tplat.getText());
-
 
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "data berhasil diubah");
             kosong();
             tkdf.requestFocus();
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "data gagal diubah" + e);
         }
-        catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "data gagal diubah"+e);
-        }
-       datatable();
+        datatable();
     }//GEN-LAST:event_btneditActionPerformed
 
     private void btnclearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnclearActionPerformed
@@ -382,43 +412,41 @@ public String idm, nmmbl, wamo, tamo, hamo;
 
     private void btnhapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnhapusActionPerformed
         int ok = JOptionPane.showConfirmDialog(null, "hapus", "konfirmasi dialog", JOptionPane.YES_NO_OPTION);
-        if (ok==0) {
-            String sql = "delete from faktur where id_fak ='"+tkdf.getText()+"'";
-            try{
+        if (ok == 0) {
+            String sql = "delete from faktur where id_fak ='" + tkdf.getText() + "'";
+            try {
                 PreparedStatement stat = conn.prepareStatement(sql);
                 stat.executeUpdate();
                 JOptionPane.showMessageDialog(null, "data berhasil dihapus");
                 kosong();
                 tkdf.requestFocus();
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(null, "data gagal dihapus" + e);
             }
-            catch (SQLException e) {
-                JOptionPane.showMessageDialog(null, "data gagal dihapus"+e);
-            }
-           datatable();
+            datatable();
         }
     }//GEN-LAST:event_btnhapusActionPerformed
 
     private void btnsimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnsimpanActionPerformed
         String sql = "insert into faktur values (?,?,?,?,?,?,?,?,?)";
-        try{
+        try {
             PreparedStatement stat = conn.prepareStatement(sql);
             stat.setString(1, tkdf.getText());
             stat.setString(2, tnap.getText());
-            stat.setString(3,tnop.getText());
-            stat.setString(4,tjenp.getText());
+            stat.setString(3, tnop.getText());
+            stat.setString(4, tjenp.getText());
             stat.setString(5, tnamo.getText());
-            stat.setString(6, twamo.getText());
-            stat.setString(7, ttamo.getText());
-            stat.setString(8, thamo.getText());
+            stat.setString(6, tnaspa.getText());
+            stat.setString(7, tmerek.getText());
+            stat.setString(8, tharga.getText());
             stat.setString(9, tplat.getText());
 
             stat.executeUpdate();
             JOptionPane.showMessageDialog(null, "data berhasil disimpan");
             kosong();
             tkdf.requestFocus();
-        }
-        catch (SQLException e) {
-            JOptionPane.showMessageDialog(null, "data gagal disimpan"+e);
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "data gagal disimpan" + e);
         }
         datatable();
     }//GEN-LAST:event_btnsimpanActionPerformed
@@ -437,17 +465,16 @@ public String idm, nmmbl, wamo, tamo, hamo;
         String f = tabmode.getValueAt(bar, 5).toString();
         String g = tabmode.getValueAt(bar, 6).toString();
         String h = tabmode.getValueAt(bar, 7).toString();
-        String i= tabmode.getValueAt(bar, 8).toString();
-
+        String i = tabmode.getValueAt(bar, 8).toString();
 
         tkdf.setText(a);
         tnap.setText(b);
         tnop.setText(c);
         tjenp.setText(d);
-        tnamo.setText(e);
-        twamo.setText(f);
-         ttamo.setText(g);
-         thamo.setText(h);
+        tnaspa.setText(e);
+        tkategori.setText(f);
+        tmerek.setText(g);
+        tharga.setText(h);
         tplat.setText(i);
 
     }//GEN-LAST:event_tblmoMouseClicked
@@ -459,18 +486,30 @@ public String idm, nmmbl, wamo, tamo, hamo;
     }//GEN-LAST:event_tcariKeyPressed
 
     private void btncari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncari1ActionPerformed
-  popupmobil Ppmbl = new popupmobil();
-    Ppmbl.pmbl = this;
-    Ppmbl.setVisible(true);
-    Ppmbl.setResizable(false);
+        popupmobil Ppmbl = new popupmobil();
+        Ppmbl.pmbl = this;
+        Ppmbl.setVisible(true);
+        Ppmbl.setResizable(false);
     }//GEN-LAST:event_btncari1ActionPerformed
 
     private void btncaripActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btncaripActionPerformed
-    popuppelanggan Pplgn = new popuppelanggan();
-    Pplgn.plgn = this;
-    Pplgn.setVisible(true);
-    Pplgn.setResizable(false);
+        popuppelanggan Pplgn = new popuppelanggan();
+        Pplgn.plgn = this;
+        Pplgn.setVisible(true);
+        Pplgn.setResizable(false);
     }//GEN-LAST:event_btncaripActionPerformed
+
+    private void tplatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tplatActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tplatActionPerformed
+
+    private void tjenpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tjenpActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tjenpActionPerformed
+
+    private void tnamoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tnamoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_tnamoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -522,6 +561,7 @@ public String idm, nmmbl, wamo, tamo, hamo;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -536,14 +576,15 @@ public String idm, nmmbl, wamo, tamo, hamo;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblmo;
     private javax.swing.JTextField tcari;
-    private javax.swing.JTextField thamo;
+    private javax.swing.JTextField tharga;
     private javax.swing.JTextField tjenp;
+    private javax.swing.JTextField tkategori;
     private javax.swing.JTextField tkdf;
+    private javax.swing.JTextField tmerek;
     private javax.swing.JTextField tnamo;
     private javax.swing.JTextField tnap;
+    private javax.swing.JTextField tnaspa;
     private javax.swing.JTextField tnop;
     private javax.swing.JTextField tplat;
-    private javax.swing.JTextField ttamo;
-    private javax.swing.JTextField twamo;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package FormTransaksi;
+
 import java.sql.*;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -15,10 +16,12 @@ import Koneksi.Koneksi;
  * @author karno
  */
 public class popupmobil extends javax.swing.JFrame {
+
     private Connection conn = new Koneksi().connect();
     private DefaultTableModel tabmode;
-    
+
     public Faktur pmbl = null;
+
     /**
      * Creates new form popupmobil
      */
@@ -27,29 +30,30 @@ public class popupmobil extends javax.swing.JFrame {
         datatable();
     }
 
-    protected void datatable(){
-    Object[] Baris = {"Kode Mobil", "Nama", "Warna", "Tahun", "Harga"};
-    tabmode = new DefaultTableModel(null, Baris);
-    String cariitem = txtcari.getText();
+    protected void datatable() {
+        Object[] Baris = {"Kode Sparepart", "Nama Sparepart", "Kategori", "Merek", "Harga"};
+        tabmode = new DefaultTableModel(null, Baris);
+        String cariitem = txtcari.getText();
 
-    try {
-        String sql = "SELECT id_mob, nama, warna, tahun, harga  FROM datamobil where id_mob like '%" + cariitem + "%' or nama like '%" + cariitem + "%' order by id_mob asc";
-        Statement stat = conn.createStatement();
-        ResultSet hasil = stat.executeQuery(sql);
-        while (hasil.next()) {
-            tabmode.addRow(new Object[]{
-                hasil.getString(1),
-                hasil.getString(2),
-                hasil.getString(3),
-                hasil.getString(4),
-                hasil.getString(5)
-            });
+        try {
+            String sql = "SELECT id_sparepart, nama_sparepart, kategori, merek, harga  FROM datasparepart where id_sparepart like '%" + cariitem + "%' or nama_sparepart like '%" + cariitem + "%' order by id_sparepart asc";
+            Statement stat = conn.createStatement();
+            ResultSet hasil = stat.executeQuery(sql);
+            while (hasil.next()) {
+                tabmode.addRow(new Object[]{
+                    hasil.getString(1),
+                    hasil.getString(2),
+                    hasil.getString(3),
+                    hasil.getString(4),
+                    hasil.getString(5)
+                });
+            }
+            tblmbl.setModel(tabmode);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Data gagal dipanggil" + e);
         }
-        tblmbl.setModel(tabmode);
-    } catch (Exception e) {
-        JOptionPane.showMessageDialog(null, "Data gagal dipanggil" + e);
     }
-}
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
